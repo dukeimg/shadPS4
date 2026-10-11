@@ -120,6 +120,12 @@ public:
     /// Invalidates any image in the logical page range.
     void InvalidateMemory(VAddr addr, size_t size);
 
+    /// Returns true if an image in the range has GPU modifications not yet in the buffer cache.
+    bool HasPendingWriteBack(VAddr addr, size_t size);
+
+    /// Writes pending GPU modifications of images in the range to the buffer cache.
+    void WriteBackMemory(VAddr addr, size_t size);
+
     /// Marks an image as dirty if it exists at the provided address.
     void InvalidateMemoryFromGPU(VAddr address, size_t max_size);
 
