@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <algorithm>
+
 #include "common/slot_vector.h"
 #include "common/types.h"
 
@@ -70,6 +72,10 @@ struct SubresourceExtent {
     // operators compare levels first and layers only on a tie, which cannot answer this.
     bool Contains(const SubresourceExtent& other) const noexcept {
         return levels >= other.levels && layers >= other.layers;
+    }
+
+    static SubresourceExtent Max(const SubresourceExtent& a, const SubresourceExtent& b) {
+        return {std::max(a.levels, b.levels), std::max(a.layers, b.layers)};
     }
 };
 
