@@ -34,6 +34,7 @@ enum ImageFlagBits : u32 {
                        ///< cache)
     Dirty = MaybeCpuDirty | CpuDirty | GpuDirty,
     GpuModified = 1 << 3, ///< Contents have been modified from the GPU
+    NeedsWriteBack = 1 << 4, ///< GPU modifications are not yet in the buffer cache
     Registered = 1 << 6,  ///< True when the image is registered
 };
 DECLARE_ENUM_FLAG_OPERATORS(ImageFlagBits)

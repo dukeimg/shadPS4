@@ -174,6 +174,15 @@ public:
     /// Reuploads image contents.
     void RefreshImage(Image& image);
 
+    /// Writes pending GPU modifications of an image to the buffer cache.
+    void WriteBackImage(Image& image);
+
+    /// Writes pending GPU modifications of images overlapping an image to the buffer cache.
+    void WriteBackOverlaps(Image& image);
+
+    /// Records a GPU write to an image, making overlapping images stale.
+    void MarkGpuWrite(ImageId image_id);
+
     /// Retrieves the sampler that matches the provided S# descriptor.
     [[nodiscard]] vk::Sampler GetSampler(const AmdGpu::Sampler& sampler,
                                          AmdGpu::BorderColorBuffer border_color_base,
@@ -386,6 +395,7 @@ private:
 
     /// Removes image from the cache and schedules it for deletion.
     void FreeImage(ImageId image_id) {
+        WriteBackImage(slot_images[image_id]);
         {
             std::scoped_lock lk{slot_images[image_id].mutex};
             UntrackImage(image_id);
