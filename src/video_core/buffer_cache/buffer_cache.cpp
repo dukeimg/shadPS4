@@ -507,7 +507,7 @@ bool BufferCache::SynchronizeMemoryFromImage(const Buffer* arena, VAddr device_a
 
 void BufferCache::WriteImageToMemory(Image& image) {
     const auto [arena, arena_offset] =
-        ObtainBuffer(image.info.guest_address, image.info.guest_size, true);
+        ObtainBuffer(image.info.guest_address, image.info.guest_size, ObtainBufferFlags::IsWritten);
     CopyImageToArena(image, arena, arena_offset);
 }
 
