@@ -140,6 +140,16 @@ bool ComputePipeline::SerializationSupport::Deserialize(Serialization::Archive& 
 bool PipelineCache::LoadComputePipeline(Serialization::Archive& ar) {
     compute_key.Deserialize(ar);
 
+    // A pipeline that failed to preload is saved again when it gets compiled at runtime, so an
+    // archive can hold the same key more than once.
+    if (compute_pipelines.contains(compute_key)) {
+        return true;
+    }
+
+    // A pipeline that failed to load can leave its stages behind.
+    infos.fill(nullptr);
+    modules.fill(nullptr);
+
     ComputePipeline::SerializationSupport sdata{};
     sdata.Deserialize(ar);
 
@@ -207,6 +217,14 @@ bool GraphicsPipeline::SerializationSupport::Deserialize(Serialization::Archive&
 
 bool PipelineCache::LoadGraphicsPipeline(Serialization::Archive& ar) {
     graphics_key.Deserialize(ar);
+
+    if (graphics_pipelines.contains(graphics_key)) {
+        return true;
+    }
+
+    infos.fill(nullptr);
+    modules.fill(nullptr);
+    fetch_shader = nullptr;
 
     GraphicsPipeline::SerializationSupport sdata{};
     sdata.Deserialize(ar);
