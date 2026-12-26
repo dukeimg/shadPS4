@@ -83,10 +83,13 @@ s32 PS4_SYSV_ABI sceKernelGetCpumode() {
     if (is_cpu6 == 1 && is_cpu7 == 1) {
         return 2;
     }
-    if (is_cpu7 == 1) {
-        return 5;
+    if (is_cpu6 == 1) {
+        return 0;
     }
-    return 0;
+    // Without an explicit 6 CPU request, report the normal 7 CPU mode. This matches
+    // is_cpu_mode7_cpu_normal in sceSystemServiceGetStatus. Titles poll this to detect being
+    // sent to the background, and mute their audio on any other value.
+    return 5;
 }
 
 s32 PS4_SYSV_ABI sceKernelGetCurrentCpu() {
